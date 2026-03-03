@@ -1,0 +1,467 @@
+/* Reset y estilos generales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #333;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* Contenedor principal */
+body > h1 {
+  font-size: 2.8rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+  padding-bottom: 15px;
+}
+
+body > h1:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 4px;
+  background: linear-gradient(to right, #3498db, #2ecc71);
+  border-radius: 2px;
+}
+
+#by {
+  font-size: 1rem;
+  color: #7f8c8d;
+  font-weight: 400;
+  margin-left: 10px;
+}
+
+/* Panel de entrada de tareas */
+#taskInput {
+  width: 100%;
+  max-width: 600px;
+  padding: 18px 20px;
+  font-size: 1.1rem;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+#taskInput:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+#taskInput::placeholder {
+  color: #a0aec0;
+}
+
+/* Contenedor de botones */
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  margin: 0 10px 20px 10px;
+  min-width: 100px;
+  letter-spacing: 0.5px;
+}
+
+#btnAddTask {
+  background: linear-gradient(to right, #2ecc71, #1abc9c);
+  color: white;
+}
+
+#btnAddTask:hover {
+  background: linear-gradient(to right, #27ae60, #16a085);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(46, 204, 113, 0.3);
+}
+
+#btnAddTask:active {
+  transform: translateY(1px);
+}
+
+#btnClearTasks {
+  background: linear-gradient(to right, #e74c3c, #e67e22);
+  color: white;
+}
+
+#btnClearTasks:hover {
+  background: linear-gradient(to right, #c0392b, #d35400);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(231, 76, 60, 0.3);
+}
+
+#btnClearTasks:active {
+  transform: translateY(1px);
+}
+
+/* Contenedor de la lista de tareas */
+#tasksList {
+  width: 100%;
+  max-width: 800px;
+  background-color: white;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Estilos para las tareas individuales (se asume que se generan con JS) */
+#tasksList > div {
+  display: flex;
+  align-items: center;
+  padding: 18px 20px;
+  margin-bottom: 15px;
+  background-color: #f8fafc;
+  border-radius: 12px;
+  border-left: 5px solid #3498db;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+#tasksList > div:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Estilos para tareas completadas (se asume que se añade clase 'completed' con JS) */
+#tasksList > div.completed {
+  border-left-color: #2ecc71;
+  background-color: #f0fff4;
+  opacity: 0.8;
+}
+
+#tasksList > div.completed span {
+  text-decoration: line-through;
+  color: #7f8c8d;
+}
+
+/* Texto de la tarea */
+#tasksList > div span {
+  flex-grow: 1;
+  font-size: 1.1rem;
+  color: #2c3e50;
+  margin-right: 15px;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* Botones dentro de las tareas (se asume que se generan con JS) */
+#tasksList > div button {
+  margin: 0 0 0 10px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  min-width: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para el botón de eliminar tarea */
+#tasksList > div button.delete-btn {
+  background: linear-gradient(to right, #e74c3c, #e67e22);
+  color: white;
+}
+
+#tasksList > div button.delete-btn:hover {
+  background: linear-gradient(to right, #c0392b, #d35400);
+}
+
+/* Estilos para el botón de completar tarea */
+#tasksList > div button.complete-btn {
+  background: linear-gradient(to right, #3498db, #2980b9);
+  color: white;
+}
+
+#tasksList > div button.complete-btn:hover {
+  background: linear-gradient(to right, #2980b9, #1f639b);
+}
+
+/* Estilos para el estado vacío de la lista */
+#tasksList:empty::before {
+  content: "No hay tareas pendientes. ¡Agrega una nueva tarea arriba!";
+  display: block;
+  text-align: center;
+  color: #95a5a6;
+  font-style: italic;
+  padding: 60px 20px;
+  font-size: 1.2rem;
+}
+
+/* Contenedor de botones principales */
+body > button {
+  display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  body > h1 {
+    font-size: 2.2rem;
+  }
+
+  #taskInput {
+    padding: 16px;
+    font-size: 1rem;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 15px auto;
+  }
+
+  #tasksList {
+    padding: 20px;
+    min-height: 250px;
+  }
+
+  #tasksList > div {
+    padding: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #tasksList > div span {
+    margin-bottom: 15px;
+    margin-right: 0;
+  }
+
+  #tasksList > div button {
+    align-self: flex-end;
+    margin: 5px 0 0 0;
+  }
+}
+
+/* Animación para nuevas tareas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#tasksList > div {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Personalización del scrollbar */
+#tasksList::-webkit-scrollbar {
+  width: 8px;
+}
+
+#tasksList::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+#tasksList::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #3498db, #2ecc71);
+  border-radius: 10px;
+}
+
+#tasksList::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #2980b9, #27ae60);
+}
+
+/* Personalización del scrollbar */
+#tasksCompleted::-webkit-scrollbar {
+  width: 8px;
+}
+
+#tasksCompleted::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+#tasksCompleted::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #3498db, #2ecc71);
+  border-radius: 10px;
+}
+
+#tasksCompleted::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #2980b9, #27ae60);
+}
+#tasksCompleted {
+  width: 100%;
+  max-width: 800px;
+  background-color: white;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* ==== Layout: Pending + Completed lado a lado ==== */
+.lists {
+  width: 100%;
+  max-width: 80%; /* puedes ajustar */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 30px;
+  align-items: start;
+}
+
+/* En móviles: uno arriba del otro */
+@media (max-width: 900px) {
+  .lists {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ambos contenedores sin scroll horizontal 
+
+#tasksList,
+#tasksCompleted {
+  overflow-y: auto;
+  overflow-x: hidden; /* clave para evitar scroll horizontal
+}
+
+
+*/
+
+/* ==== Cada tarea: mantener texto + botones en la misma línea (si cabe) ==== */
+#tasksList,
+#tasksCompleted {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap; /* si no cabe, baja ordenado */
+}
+
+/* ==== Texto: wrap fuerte incluso si es una palabra larguísima ==== */
+#tasksList > div span,
+#tasksCompleted > div span {
+  flex: 1; /* toma el espacio disponible */
+  min-width: 0; /* clave para permitir wrap dentro de flex */
+  overflow-wrap: anywhere; /* rompe palabras largas sin espacios */
+  word-break: break-word;
+  white-space: normal; /* asegura salto de línea */
+}
+
+/* ==== Botones: se quedan al lado, y no se “aplastan” ==== */
+#tasksList > div button,
+#tasksCompleted > div button {
+  flex: 0 0 auto; /* no crecer, no encoger */
+}
+
+#tasksList > div,
+#tasksCompleted > div {
+  justify-content: space-between;
+}
+
+#tasksList > div span,
+#tasksCompleted > div span {
+  margin-right: 10px;
+}
+
+.progress-container {
+  width: 100%;
+  max-width: 600px; /* mismo ancho que el input */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin: 10px 0 18px 0; /* separación: arriba y especialmente abajo (input) */
+  padding: 10px 14px;
+
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #e0e6ed;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(6px);
+}
+
+.progress-container label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.95rem;
+}
+
+#progressPercent {
+  font-weight: 700;
+  color: #2c3e50;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra */
+#progressBar {
+  width: 220px;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #e0e6ed;
+  background: #f1f5f9;
+}
+
+/* Chrome/Edge/Safari */
+#progressBar::-webkit-progress-bar {
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+
+#progressBar::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(to right, #3498db, #2ecc71);
+  box-shadow: 0 6px 12px rgba(46, 204, 113, 0.25);
+  transition: width 0.25s ease;
+}
+
+/* Firefox */
+#progressBar::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(to right, #3498db, #2ecc71);
+  box-shadow: 0 6px 12px rgba(46, 204, 113, 0.25);
+  transition: width 0.25s ease;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .progress-container {
+    flex-wrap: wrap;
+  }
+
+  #progressBar {
+    width: 100%;
+    max-width: 320px;
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>ToDo App</title>
+  </head>
+  <body>
+    <h1>ToDo App <span id="by">by Oscar Surmay</span></h1>
+
+    <div class="lists">
+      <div id="tasksList"></div>
+      <div id="tasksCompleted"></div>
+    </div>
+
+    <div class="progress-container">
+      <label for="progressBar">Progress:</label>
+      <progress id="progressBar" max="100" value="0"></progress>
+      <span id="progressPercent">0.00%</span>
+    </div>
+
+    <input type="text" id="taskInput" placeholder="Enter a new task" />
+    <button id="btnAddTask">Add Task</button>
+    <button id="btnClearTasks">Clear Pending tasks</button>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
